@@ -3,8 +3,7 @@
 {
 
   imports = [
-    ../../home-manager/koishi/bash.nix
-    ../../home-manager/koishi/mako.nix
+    ../../home-manager/koishi/default.nix
   ];
 
   home.username = "koishi";
@@ -32,6 +31,10 @@
     filezilla
     satty
     grim
+    qbittorrent
+
+    #games
+    osu-lazer-bin
 
     #terminal
     yazi

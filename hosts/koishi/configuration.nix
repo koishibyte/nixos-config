@@ -14,6 +14,7 @@
   # NordVPN configuration
   custom.services.nordvpn.enable = true;
   users.groups.nordvpn.members = [ "koishi" ];
+  services.resolved.enable = true; # to solve dns issues as of version 6.0.2
 
   networking.hostName = "nixstrogen";
 
@@ -41,6 +42,10 @@
     wayland.enable = true;
   };
 
+  # Setting up virt-manager
+  virtualisation.libvirtd.enable = true;
+  programs.virt-manager.enable = true;
+
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."koishi" = {
     isNormalUser = true;
@@ -48,9 +53,10 @@
     extraGroups = [
       "networkmanager"
       "wheel"
+      "libvirtd"
     ];
     packages = with pkgs; [
-
+      cisco-packet-tracer_9
     ];
   };
 
