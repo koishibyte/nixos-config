@@ -4,7 +4,8 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
 
-    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+    # nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+    chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
 
     slippi.url = "github:lytedev/slippi-nix";
     slippi.inputs.nixpkgs.follows = "nixpkgs";
@@ -18,16 +19,29 @@
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
     nixpkgs-xr = {
       url = "github:nix-community/nixpkgs-xr";
     };
+
     nswitch-rcm-nix = {
       url = "github:Swarsel/nswitch-rcm-nix";
     };
+
     plasma-manager = {
       url = "github:nix-community/plasma-manager";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
+    };
+
+    curseforge = {
+      url = "github:spitfire05/curseforge-appimage-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
@@ -40,6 +54,9 @@
       nixpkgs-xr,
       nswitch-rcm-nix,
       plasma-manager,
+      curseforge,
+      chaotic,
+
       ...
     }:
     {
@@ -71,6 +88,7 @@
           agenix.nixosModules.default
           nixpkgs-xr.nixosModules.nixpkgs-xr
           nswitch-rcm-nix.nixosModules.nswitch-rcm
+          chaotic.nixosModules.default
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
@@ -80,7 +98,9 @@
             home-manager.users.cirno = import ./hosts/cirno/home.nix;
           }
           {
-            nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.pinned ];
+            nixpkgs.overlays = [
+              curseforge.overlays.default
+            ];
           }
         ];
       };
