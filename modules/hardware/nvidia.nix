@@ -1,8 +1,12 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
-  options.hardware.nvidia.enable =
-    lib.mkEnableOption "NVIDIA drivers";
+  options.hardware.nvidia.enable = lib.mkEnableOption "NVIDIA drivers";
 
   config = lib.mkMerge [
     {
@@ -20,9 +24,8 @@
         modesetting.enable = true;
         open = true;
         nvidiaSettings = true;
-	package = config.boot.kernelPackages.nvidiaPackages.stable; 
+        package = lib.mkDefault config.boot.kernelPackages.nvidiaPackages.stable;
       };
     })
   ];
 }
-
