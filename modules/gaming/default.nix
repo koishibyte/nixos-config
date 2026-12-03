@@ -5,7 +5,7 @@
     ./steam.nix
     ./proton.nix
     ./slippi.nix
-    ./dolphinemu.nix 
+    ./dolphinemu.nix
   ];
 
   options.cirno.gaming = {
@@ -17,4 +17,3 @@
     dolphinemu.enable = lib.mkEnableOption "Dolphinemu";
   };
 }
-
