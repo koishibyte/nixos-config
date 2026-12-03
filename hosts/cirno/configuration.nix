@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  lib,
   agenix,
   ...
 }:
@@ -12,6 +13,7 @@
     ../../modules/default.nix
     ../../home-manager/cirno/sddm-theme.nix
     ./hardware-configuration.nix
+
   ];
 
   # Nvidia and openrgb
@@ -125,9 +127,25 @@
 
   services.blueman.enable = true;
 
-  boot.loader.systemd-boot.enable = true;
+  environment.systemPackages = with pkgs; [
+    sbctl
+  ];
+
+  # Bootloader: Nyx's signed systemd-boot for EAC
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore-lto;
+  chaotic.cachyos-eac.enable = true;
+
+  specialisation.eac.configuration = { pkgs, lib, ... }: {
+    boot.kernelPackages = pkgs.linuxPackages_cachyos-eac-bin;
+
+    hardware.nvidia.branch = "stable";
+    hardware.nvidia.open = true;
+    # For signed 580xx modules instead:
+    # hardware.nvidia.branch = "legacy_580";
+    # hardware.nvidia.open = false;
+
+    environment.systemPackages = [ pkgs.epic-games-launcher ];
+  };
 
   fonts.packages = with pkgs; [
     nerd-fonts.fira-code
