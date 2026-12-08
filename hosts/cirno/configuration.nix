@@ -74,6 +74,21 @@
       size = 16 * 1024; # 16 GiB
     }
   ];
+  #hdd
+  fileSystems."/mnt/harddrive" = {
+    device = "/dev/disk/by-uuid/d81ad8bb-5b6c-4d91-bc89-2ae87f7091f8";
+    fsType = "ext4";
+    options = [
+      "nofail"
+    ];
+  };
+
+  #original ssd that I was using my dual boot for shitdows
+  fileSystems."/mnt/gaming" = {
+    device = "/dev/disk/by-uuid/7c985d28-859d-4116-b7e9-60e617bb99f1";
+    fsType = "ext4";
+    options = [ "nofail" ];
+  };
 
   networking.hostName = "blahaj";
 
@@ -143,8 +158,6 @@
     # For signed 580xx modules instead:
     # hardware.nvidia.branch = "legacy_580";
     # hardware.nvidia.open = false;
-
-    environment.systemPackages = [ pkgs.epic-games-launcher ];
   };
 
   fonts.packages = with pkgs; [
