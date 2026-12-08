@@ -2,9 +2,11 @@
   config,
   lib,
   pkgs,
+  stable,
   inputs,
   ...
 }:
+
 {
   home.packages = with pkgs; [
 
@@ -24,7 +26,9 @@
     obs-studio
     alcom
     unityhub
-    discord
+    stable.discord
+    ns-usbloader
+    unar
 
     # games
     osu-lazer-bin
@@ -32,6 +36,7 @@
     oversteer
     slimevr
     wayvr
+    heroic
 
     #neovim packages
     stylua
