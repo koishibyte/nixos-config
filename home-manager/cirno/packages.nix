@@ -26,9 +26,14 @@
     obs-studio
     alcom
     unityhub
-    stable.discord
+    discord
     ns-usbloader
     unar
+
+    #music
+    freac
+    nicotine-plus
+    puddletag
 
     # games
     osu-lazer-bin
