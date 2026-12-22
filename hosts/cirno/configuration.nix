@@ -60,12 +60,19 @@
     enable = true;
     package = (
       pkgs.fetchurl {
-        url = "https://github.com/CTCaer/hekate/releases/download/v6.5.5/hekate_ctcaer_6.5.5.bin";
-        hash = "sha256-CXUqvSB4A3CK3W4iFR6Utx/7qv92nRutdZWEt2728F4=";
+        url = "https://github.com/CTCaer/hekate/releases/download/v6.5.6/hekate_ctcaer_6.5.6.bin";
+        hash = "sha256-XUUkCzDE9HhjIlwJzR/yNOKPUna6bpzjLWD/17EL8KU=";
 
       }
     );
   };
+
+  #java version overide for nswitch-rcm, was genereated by AI
+  systemd.services.nswitch-rcm.serviceConfig.ExecStart = lib.mkForce (
+    "${pkgs.jdk25}/bin/java -jar "
+    + "${pkgs.ns-usbloader}/share/java/ns-usbloader.jar "
+    + "-r ${config.services.nswitch-rcm.package}"
+  );
 
   #swap file
   swapDevices = [
