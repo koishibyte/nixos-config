@@ -5,8 +5,8 @@
   programs.bash = {
     enable = true;
     shellAliases = {
-      ncgk = "sudo nix-collect-garbage -d";
-      nrsk = "sudo nixos-rebuild switch --flake .#nixstrogen";
+      koishigarbage = "sudo nix-collect-garbage -d";
+      koishiupdate = "sudo nixos-rebuild switch --flake .#nixstrogen";
     };
     initExtra = ''
       fastfetch
