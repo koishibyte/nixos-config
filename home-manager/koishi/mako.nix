@@ -14,8 +14,8 @@
 
       # making it pretty
       background-color = "#1f150d";
-      border-color = "#B47646";
-      progress-color = "#B48D41";
+      border-color = "#9DADCB";
+      progress-color = "#B9CDE8";
       padding = 10;
       width = 325;
       margin = 10;
