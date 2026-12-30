@@ -13,6 +13,5 @@
     ./flatpak.nix
     ./openssh.nix
     ./pipewire.nix
-    ./prowlarr.nix
   ];
 }
