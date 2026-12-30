@@ -8,6 +8,7 @@
 {
   imports = [
     ../../modules/default.nix
+    ../../modules/gaming/default.nix
     ./hardware-configuration.nix
   ];
 
@@ -46,6 +47,15 @@
   virtualisation.libvirtd.enable = true;
   programs.virt-manager.enable = true;
 
+  #enable gaming
+  komeiji.gaming = {
+    enable = true;
+
+    steam.enable = true;
+    proton.enable = true;
+    slippi.enable = true;
+    dolphinemu.enable = true;
+  };
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."koishi" = {
     isNormalUser = true;
@@ -56,7 +66,6 @@
       "libvirtd"
     ];
     packages = with pkgs; [
-      cisco-packet-tracer_9
     ];
   };
 
@@ -80,6 +89,14 @@
 
       }
     );
+  };
+
+  #for automounting storage on hyprland
+  services.udisks2.enable = true;
+
+  #temporary fix for unstable update
+  nixpkgs.config.problems.handlers = {
+    sphinx.unsupportedPython = "ignore"; # or "warn"
   };
 
   boot.loader.systemd-boot.enable = true;
