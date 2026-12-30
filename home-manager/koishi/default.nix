@@ -8,7 +8,7 @@
   imports = [
     ./bash.nix
     ./mako.nix
-    ./hyprpaper.nix
-    ./hyprlock.nix
+    ./hyprland/hyprpaper.nix
+    ./hyprland/hyprlock.nix
   ];
 }
