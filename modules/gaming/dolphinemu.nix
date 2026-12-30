@@ -5,7 +5,7 @@
   ...
 }:
 let
-  cfg = config.cirno.gaming;
+  cfg = config.komeiji.gaming;
 in
 {
   config = lib.mkIf (cfg.enable && cfg.dolphinemu.enable) {

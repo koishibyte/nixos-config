@@ -8,7 +8,7 @@
     ./dolphinemu.nix
   ];
 
-  options.cirno.gaming = {
+  options.komeiji.gaming = {
     enable = lib.mkEnableOption "gaming configuration";
 
     steam.enable = lib.mkEnableOption "Steam";

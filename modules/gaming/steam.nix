@@ -1,7 +1,12 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
-  cfg = config.cirno.gaming;
+  cfg = config.komeiji.gaming;
 in
 {
   config = lib.mkIf (cfg.enable && cfg.steam.enable) {
@@ -17,4 +22,3 @@ in
     ];
   };
 }
-
