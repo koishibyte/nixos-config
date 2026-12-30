@@ -2,8 +2,7 @@
   description = "Crappy config that I made";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
-    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-25.11";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
     # nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
@@ -12,7 +11,7 @@
     slippi.inputs.nixpkgs.follows = "nixpkgs";
 
     home-manager = {
-      url = "github:nix-community/home-manager/master";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -50,7 +49,6 @@
     inputs@{
       self,
       nixpkgs,
-      nixpkgs-stable,
       home-manager,
       agenix,
       nixpkgs-xr,
@@ -98,10 +96,6 @@
             home-manager.sharedModules = [ inputs.plasma-manager.homeModules.plasma-manager ];
             home-manager.extraSpecialArgs = {
               inherit inputs;
-              stable = import nixpkgs-stable {
-                system = "x86_64-linux";
-                config.allowUnfree = true;
-              };
             };
             home-manager.users.cirno = import ./hosts/cirno/home.nix;
           }
