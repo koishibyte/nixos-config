@@ -24,7 +24,6 @@
     libnotify
     mako
     brightnessctl
-    proton-vpn
     blueman
     ollama
     virt-manager
@@ -32,9 +31,12 @@
     satty
     grim
     qbittorrent
+    udiskie
+    pavucontrol
 
     #games
     osu-lazer-bin
+    mgba
 
     #terminal
     yazi
@@ -49,7 +51,7 @@
     git
     wget
     python3
-    python312Packages.pip
+    #    python312Packages.pip
     docker
     putty
     nodejs_26
@@ -71,7 +73,7 @@
     wofi
     hyprpaper
     pywal16
-    pywalfox-native
+    #    pywalfox-native
     hyprlock
 
   ];
